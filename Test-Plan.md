@@ -1,8 +1,8 @@
-Builder-Test
+### Builder-Test ###
 - TO DO : produce a set of config files
 - for each config file, run Core-Test.
 
-Core-Test
+### Core-Test ###
 - `./builder`
 
 - TO DO : produce a banned word list in the binary
