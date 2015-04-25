@@ -24,8 +24,8 @@ Usage:
 
 
 #### Setting default debug output file
-The **DEBUG_FILE** define can be set in order to choose the file debug
-messages will be written to.
+The **DEBUG_FILE** define can be set in order to infer
+where debug messages will be written.
 
 Usage:
 ```c
