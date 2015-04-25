@@ -1,4 +1,4 @@
-# BEURK Git commit message guidelines
+# Git commit message guidelines
 
 - [Goals](#goals)
     - [Generating our Changelog](#gen)
@@ -6,9 +6,6 @@
     - [Provide more information when browsing the history](#browse)
 - [Format of the commit message](#format)
     - [Subject line](#subject)
-        - [Allowed &lt;type&gt;](#type)
-        - [Allowed &lt;scope&gt;](#scope)
-        - [&lt;subject&gt; text](#text)
     - [Message body](#body)
     - [Message footer](#footer)
         - [Breaking changes](#break)
