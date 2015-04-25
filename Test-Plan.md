@@ -69,3 +69,8 @@ Ensure that the victim cannot detect any suspect activity while
 the attacker plays with the system remotely.
 
 *It includes checking open processes, remote connections, etc...*
+
+#### Anti Anti-RootKit tests
+
+Check if common anti-rootkits can detect BEURK as a malicious
+program.
