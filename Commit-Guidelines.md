@@ -4,6 +4,7 @@
     - [Generating our Changelog](#gen)
     - [Recognizing unimportant commits](#unimportant)
     - [Provide more information when browsing the history](#browse)
+    - [Git hooks](#hooks)
 - [Format of the commit message](#format)
     - [Subject line](#subject)
     - [Message body](#body)
@@ -54,6 +55,16 @@ The formatting allows a clear view of what a commit is doing, and
 where it does apply. See these few commits:
 
 > Commit_example COMING_SOON
+
+### <a name="hooks"></a> Git hooks
+
+We provide a commit-msg hook that checks the validity of your commit
+messages. To enable it, just go into the utils directory then type the
+following command:
+
+``` shell
+./deploy_git_hooks
+```
 
 ## <a name="format"></a> Format of the commit message
 
