@@ -1,10 +1,15 @@
-## Debug mode
+## <a name="debug"></a> Debug mode
 The rootkit provides a debug mode, which can be enabled by defining
-the **DEBUG_MODE** define at compile time.
+the **DEBUG_MODE** macro at compile time.
+
+_**If enabled, debug mode impacts the hooking library in some points:**_
+* _All anti-debugging hooks are disabled._
+* _Core debug message are written to **stderr**._
+* _BEURK's [uninstallation feature][uninstall] is enabled._
 
 
 #### Enabling debug mode
-This define enables debug mode at compile time.
+This macro enables debug mode at compile time.
 
 Usage:
 ```c
@@ -24,7 +29,7 @@ Usage:
 
 
 #### Setting default debug output file
-The **DEBUG_FILE** define can be set in order to infer
+The **DEBUG_FILE** macro can be set in order to infer
 where debug messages will be written.
 
 Usage:
@@ -46,3 +51,6 @@ Usage:
 ```sh
     BEURK_DEBUG_FILE="/dev/stdout" ls -la
 ```
+
+[uninstall]: #uninstall
+[debug]: #debug
