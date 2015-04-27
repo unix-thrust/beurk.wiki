@@ -3,7 +3,6 @@ The rootkit provides a debug mode, which can be enabled by defining
 the **DEBUG_MODE** macro at compile time.
 
 _**If enabled, debug mode impacts the hooking library in some points:**_
-* _All anti-debugging hooks are disabled._
 * _Core debug message are written to **stderr**._
 * _BEURK's [uninstallation feature][uninstall] is enabled._
 
