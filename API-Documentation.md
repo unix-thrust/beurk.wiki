@@ -1,7 +1,9 @@
-# API Documentation
+## API Documentation
 
-- [Debug Mode](#debug-mode)
-- [Ptrace Hooking](#ptrace-hooking)
+  - [Debug Mode](#debug-mode)
+  - [Ptrace Hooking](#ptrace-hooking)
+
+-------------------------------------------------------------------------------
 
 ## Debug mode
 The rootkit provides a debug mode, which can be enabled by defining
