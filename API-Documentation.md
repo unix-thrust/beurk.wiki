@@ -1,6 +1,6 @@
 ## <a name="debug"></a> Debug mode
 The rootkit provides a debug mode, which can be enabled by defining
-the **DEBUG_MODE** macro at compile time.
+the **DEBUG_LEVEL** macro at compile time.
 
 _**If enabled, debug mode impacts the hooking library in some points:**_
 * _Core debug message are written to **stderr**._
@@ -12,15 +12,15 @@ This macro enables debug mode at compile time.
 
 Usage:
 ```c
-    #define DEBUG_MODE (1)
+    #define DEBUG_LEVEL (1)
 ```
 
-* if DEBUG_MODE == 1:
+* if DEBUG_LEVEL == 1:
     > enable basic debugging
     >
     > E.G: ```[BEURK]: init() constructor loaded```
 
-* if DEBUG_MODE == 2:
+* if DEBUG_LEVEL == 2:
     > enable debugging, providing informations about concerned
     > file and line number.
     >
@@ -43,7 +43,7 @@ Usage:
 The destination file for debug messages can be overridden at runtime,
 through the **BEURK_DEBUG_FILE** environment variable.
 
-Note that if the rootkit hasn't been compiled with **DEBUG_MODE**,
+Note that if the rootkit hasn't been compiled with **DEBUG_LEVEL**,
 this option has no effect.
 
 Usage:
@@ -54,7 +54,7 @@ Usage:
 [uninstall]: #uninstall
 [debug]: #debug
 
---------------------------------------------------------------------
+-------------------------------------------------------------------------------
 ## <a name="hook_ptrace"></a> Ptrace Hooking
 Enable hooking on [ptrace(2)](http://man7.org/linux/man-pages/man2/ptrace.2.html)
 within the rootkit.
