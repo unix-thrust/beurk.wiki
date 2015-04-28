@@ -2,7 +2,7 @@
 
 - [Goals](#goals)
     - [Generating our Changelog](#generating-our-changelog)
-    - [Recognizing unimportant commits](#unimportant)
+    - [Recognizing unimportant commits][unimportant-commits]
     - [Provide more information when browsing the history][browsing]
     - [Git hooks](#git-hooks)
 - [Format of the commit message](#format-of-the-commit-message)
@@ -153,6 +153,6 @@ COMING_SOON
 
 [browsing]: #provide-more-information-when-browsing-the-history
 [unimportant-commits]: #recognizing-unimportant-commits
-[issues]: (#referencing-issues-/-waffle.io-integration)
+[issues]: #referencing-issues-/-waffle.io-integration
 [commit-article]: http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html
 [tpope]: http://github.com/tpope
