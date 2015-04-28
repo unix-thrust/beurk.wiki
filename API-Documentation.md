@@ -1,4 +1,9 @@
-## <a name="debug"></a> Debug mode
+# API Documentation
+
+- [Debug Mode](#debug-mode)
+- [Ptrace Hooking](#ptrace-hooking)
+
+## Debug mode
 The rootkit provides a debug mode, which can be enabled by defining
 the **DEBUG_LEVEL** macro at compile time.
 
@@ -55,7 +60,7 @@ Usage:
 [debug]: #debug
 
 -------------------------------------------------------------------------------
-## <a name="hook_ptrace"></a> Ptrace Hooking
+## Ptrace Hooking
 Enable hooking on [ptrace(2)](http://man7.org/linux/man-pages/man2/ptrace.2.html)
 within the rootkit.
 
