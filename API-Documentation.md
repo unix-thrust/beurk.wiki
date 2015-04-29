@@ -12,6 +12,7 @@ the **DEBUG_LEVEL** macro at compile time.
 _**If enabled, debug mode impacts the hooking library in some points:**_
 * _Core debug message are written to **stderr**._
 * _BEURK's [uninstallation feature][uninstall] is enabled._
+* _Symbols are not stripped from evil hooking library._
 
 
 #### Enabling debug mode
