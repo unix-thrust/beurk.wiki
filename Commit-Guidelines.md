@@ -102,7 +102,9 @@ and libraries
 #### Allowed &lt;scope&gt;
 
 Scope can specify a single file when documenting, and will otherwise
-be limited to: **core**, **builder**, **client**.
+be limited to: **core**, **builder**, **client** except for docs(the 
+scope represents the edited file) and chore(scope represents the 
+tool that is updated/added).
 
 #### &lt;subject&gt; Text
 
