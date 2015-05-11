@@ -84,7 +84,7 @@ function.
         DEBUG(D_INFO, "unlink() hooked.\n");
 
         if (is_attacker())
-            return READ_UNLINK(pathname);
+            return REAL_UNLINK(pathname);
 
         else if (is_hidden_file(pathname)) {
             errno = ENOENT;
