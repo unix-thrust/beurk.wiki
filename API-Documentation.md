@@ -1,4 +1,4 @@
-## API Documentation
+# API Documentation
 
   - [Debug Mode](#debug-mode)
   - [Ptrace Hooking](#ptrace-hooking)
@@ -26,13 +26,13 @@ Usage:
 * if DEBUG_LEVEL == 1:
     > enable basic debugging
     >
-    > E.G: ```[BEURK]: init() constructor loaded```
+    > E.G: ```[BEURK_INFO]: init() constructor loaded```
 
 * if DEBUG_LEVEL == 2:
     > enable debugging, providing informations about concerned
     > file and line number.
     >
-    > E.G: ```[BEURK<init.c:83>]: init() constructor loaded```
+    > E.G: ```[BEURK_INFO<init.c:83>]: init() constructor loaded```
 
 
 #### Setting default debug output file
@@ -57,6 +57,23 @@ this option has no effect.
 Usage:
 ```sh
     BEURK_DEBUG_FILE="/dev/stdout" ls -la
+```
+
+#### Using the DEBUG() macro
+
+##### Flavour (1st argument)
+The debug macro take a `flavour` as first argument, which indicates
+what kind of debug message it provides.
+If **D_INFO** is provided as flavour, lines will start with '[BEURK_INFO',
+while the **D_ERROR** flag outputs lines starting with '[BEURK_ERROR'.
+
+##### Variadic format printf
+2nd and following arguments are designed to be used as for printf(3).
+
+Usage:
+```c
+    DEBUG(D_INFO, "this is an '%s' message", "info");
+    DEBUG(D_ERROR, "this is an '%s' message", "error");
 ```
 
 [uninstall]: #uninstall
