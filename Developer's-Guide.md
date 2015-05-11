@@ -100,6 +100,8 @@ function.
 
 0. **Create a test for the hook**
 
-> *TODO*
+  * Read the README file at `./tests/core/hooks/`.
+  * Create a test file named `./tests/core/hooks/<HOOK>.c` with correct checks.
+  * Add tests calls on `./tests/core/hooks/run/py`.
 
 [man-unlink]:(http://man7.org/linux/man-pages/man2/unlink.2.html)
