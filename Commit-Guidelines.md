@@ -83,6 +83,8 @@ readability on any platform.
 ### Subject line
 
 The subject line contains a succint description of the changes.
+You may read it as:
+> "What_I_do(Where I do it): How I do it"
 
 #### Allowed &lt;type&gt;
 
