@@ -25,6 +25,7 @@ Every hook must meet the following requirements:
 - A prototype in `/includes/hooks.h`
 - A .c file in `/src/hooks/<function_name>.c`
 - A dedicated unit test in `/tests/core/hooks`
+- The first line of the hook function must be `DEBUG(D_INFO, "called <function>(<man_section>) hooked")`
 
 ### Prototype in hooks.h
 
@@ -56,7 +57,7 @@ each prototype of this header is parsed by the **builder** to generate an
 accessor on the __*real*__ function call. It is also used at compile time.
 
 Real functions can be accessed through the `REAL_<FUNCTION_NAME>` macro.
-
+ 
 ### Example
 
 In this example, we decide to write a hook for the [unlink(2)][man-unlink]
@@ -81,7 +82,7 @@ function.
     #include <errno.h>
 
     int unlink(const char *pathname) {
-        DEBUG(D_INFO, "unlink() hooked.\n");
+        DEBUG(D_INFO, "called unlink(2) hooked");
 
         if (is_attacker())
             return REAL_UNLINK(pathname);
@@ -101,7 +102,64 @@ function.
 0. **Create a test for the hook**
 
   * Read the README file at `./tests/core/hooks/`.
-  * Create a test file named `./tests/core/hooks/<HOOK>.c` with correct checks.
-  * Add tests calls on `./tests/core/hooks/run/py`.
+  * Create a test file named `./tests/core/hooks/<HOOK>.c` with valid checks.
+  * Add tests calls on `./tests/core/hooks/run.py`.
+
+
+-------------------------------------------------------------------------------
+
+# Writing a non-hook function
+
+## Requirements
+
+Every non-hook function must meet the following requirements:
+- A prototype in `/includes/beurk.h`
+- A .c file in `/src/<function_name>.c`
+- A dedicated unit test in `/tests/core`
+- The first line of the non-hook function must be
+`DEBUG(D_INFO, "called <function>()")`
+
+### Example
+
+In this example, we decide to write an is_attacker() function.
+
+0. **Add the prototype on beurk.h**
+
+  * (append to `/includes/beurk.h`):
+
+    ```c
+/* is_attacker.c */
+int is_attacker(void);
+    ```
+
+0. **Write the function itself**
+
+  * (create an appropriate .c file, aka `/src/is_attacker.c`):
+    ```c
+    ﻿int is_attacker(void) {
+        DEBUG(D_INFO, "called is_attacker()");
+        static int attacker = -1;
+
+        if (attacker != -1)
+            return (attacker);
+
+        if (getenv(HIDDEN_ENV_VAR)) {
+            DEBUG(D_INFO, "This is the attacker.");
+            attacker = 1;
+        }
+        else {
+            DEBUG(D_INFO, "This isn't the attacker.");
+            attacker = 0;
+        }
+        return (attacker);
+    }
+    ```
+
+0. **Create a test for the function**
+
+  * Read the README file at `./tests/core/`.
+  * Create a test file named `./tests/core/<function>.c` with valid
+checks.
+  * Add tests calls on `./tests/core/run.py`.
 
 [man-unlink]:(http://man7.org/linux/man-pages/man2/unlink.2.html)
