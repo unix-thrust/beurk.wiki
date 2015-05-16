@@ -25,7 +25,7 @@ Every hook must meet the following requirements:
 - A prototype in `/includes/hooks.h`
 - A .c file in `/src/hooks/<function_name>.c`
 - A dedicated unit test in `/tests/core/hooks`
-- The first line of the hook function must be `DEBUG(D_INFO, "called <function>(<man_section>) hooked")`
+- The first line of the hook function must be `DEBUG(D_INFO, "called <function>(<man_section>) hook")`
 
 ### Prototype in hooks.h
 
