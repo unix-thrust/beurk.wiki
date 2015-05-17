@@ -1,5 +1,6 @@
 # API Documentation
 
+  - [Header Files](#header-files)
   - [Debug Mode](#debug-mode)
   - [Ptrace Hooking](#ptrace-hooking)
 
