@@ -1,48 +1,73 @@
 # Developer's Guide
 
-This guide provides best practices for writing code on BEURK rootkit.
+The following guide provides requrements and recomended practices
+for writing code on the BEURK rootkit.
 
-- [Writing a new function hook](#writing-a-new-function-hook)
-    - [Requirements](#requirements)
-        - [Prototype in hooks.h](#prototype-in-hooks.h)
-        - [Associated .c file](#associated-.c-file)
-        - [Test suite](#test-suite)
-    - [Usage](#usage)
-        - [Example](#example)
+- [Writing a Function Hook](#writing-a-function-hook)
+- [Writing an Internal API Function](#writing-an-internal-api-function)
+
 
 -------------------------------------------------------------------------------
+# Writing a function hook
 
-# Writing a new function hook
-
-A hook is an homemade function which pretends to be the real function.
+A hook is an homemade function which pretends to be a standard function.
 
 As the rootkit is mostly based on function hooking, a complete procedure
 is available to ease new hooks development.
 
 ## Requirements
 
-Every hook must meet the following requirements:
-- A prototype in `/includes/hooks.h`
-- A .c file in `/src/hooks/<function_name>.c`
-- A dedicated unit test in `/tests/core/hooks`
-- The first line of the hook function must be `DEBUG(D_INFO, "called <function>(<man_section>) hook")`
+**Every hook must meet the following requirements:**
+- A prototype defined in `/includes/hooks.h`
+- A source file named `/src/hooks/<hook_name>.c`
+- A dedicated unit-test in `/tests/core/hooks`
+- Function must start with:
+  `DEBUG(D_INFO, "called <hook_name>(<man_section>) hook")`
 
 ### Prototype in hooks.h
 
-The prototype must always be similar to the real function prototype and must
-end with `_HOOKED`, a macro defined earlier in the header file.
+Function hook's prototype must be defined in `/includes/hooks/h`, and
+flagged with the `_HOOKED` macros in it's end.
 
+> *__NOTE__: The `_HOOKED` macro tells the compiler that the function symbol
+> must be visible, as the rootkit is compiled with the `-fvisibility=hidden`
+> attribute.*
+
+**Example:**
 ```c
-<return_type> <function_name>(args) _HOOKED;
+/* /includes/hooks.h */
+int unlink(const char *pathname) _HOOKED;
 ```
 
-### Associated .c file
+This step is very important, as the builder parses `hooks.h` in
+order to generate `REAL_<HOOK_NAME>` macros.
 
-Every hook is done in its singular file and must call the real function when
-idenfying the attacker, and do whatever you want it to do otherwise, keeping
-stealth in mind. Our DEBUG macro is there for debugging purpose, and must also
-be present in every hook. You must place it in the `/src/core/hooks/` directory,
-naming it `<function_name>.c`.
+### Source code file
+
+Each function hook must be written in it's own file, named
+`/src/hooks/<hook_name>.c`.
+In order to ease development, a `REAL_<HOOK_NAME>()` macro is generated at
+compile time, and can be used to call the equivalent non hooked function.
+
+Keep stealth in mind while writing a hook !
+
+**Example:**
+```c
+/* /src/hooks/unlink.c */
+
+int unlink(const char *pathname) {
+    DEBUG(D_INFO, "called unlink(2) hooked");
+
+    if (is_attacker()) {
+        return REAL_UNLINK(pathname);
+    }
+    else if (is_hidden_file(pathname)) {
+        errno = ENOENT;
+        return -1;
+    }
+    return REAL_UNLINK(pathname);
+}
+```
 
 ### Test suite
 
@@ -50,65 +75,14 @@ Each hook must be tested to ensure that no breakage occurs, and to assess
 stealthyness. Those tests must be placed in the `/tests/core/hooks` directory,
 and will automatically be picked up by our test script.
 
-## Usage
-
-Writing the hooked function prototype in `/includes/hooks.h` is mandatory, as
-each prototype of this header is parsed by the **builder** to generate an
-accessor on the __*real*__ function call. It is also used at compile time.
-
-Real functions can be accessed through the `REAL_<FUNCTION_NAME>` macro.
- 
-### Example
-
-In this example, we decide to write a hook for the [unlink(2)][man-unlink]
-function.
-
-0. **Add the prototype on hooks.h**
-
-  * (append to `/includes/hooks.h`):
-    ```c
-    #include <unistd.h>
-    int unlink(const char *pathname) _HOOKED;
-    ```
-
-    > *__NOTE__: The `_HOOKED` macro tells the compiler that the function symbol
-    must be visible, as the rootkit is compiled with the `-fvisibility=hidden`
-    attribute.*
-
-0. **Write the hook itself**
-
-  * (create an appropriate .c file, aka `/src/hooks/unlink.c`):
-    ```c
-    #include <errno.h>
-
-    int unlink(const char *pathname) {
-        DEBUG(D_INFO, "called unlink(2) hooked");
-
-        if (is_attacker())
-            return REAL_UNLINK(pathname);
-
-        else if (is_hidden_file(pathname)) {
-            errno = ENOENT;
-            return -1;
-        }
-
-        return REAL_UNLINK(pathname);
-    }
-    ```
-
-    > *__NOTE__: The `REAL_UNLINK` is an accessor to the real unlink function.
-    It is generated by BEURK's builder.*
-
-0. **Create a test for the hook**
-
+* **Steps:**
   * Read the README file at `./tests/core/hooks/`.
   * Create a test file named `./tests/core/hooks/<HOOK>.c` with valid checks.
   * Add tests calls on `./tests/core/hooks/run.py`.
 
 
 -------------------------------------------------------------------------------
-
-# Writing a non-hook function
+# Writing an Internal API Function
 
 ## Requirements
 
@@ -158,8 +132,6 @@ int is_attacker(void);
 0. **Create a test for the function**
 
   * Read the README file at `./tests/core/`.
-  * Create a test file named `./tests/core/<function>.c` with valid
-checks.
+  * Create a test file named `./tests/core/<function>.c` with valid checks.
   * Add tests calls on `./tests/core/run.py`.
 
-[man-unlink]:(http://man7.org/linux/man-pages/man2/unlink.2.html)
