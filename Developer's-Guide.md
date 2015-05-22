@@ -1,6 +1,6 @@
 # Developer's Guide
 
-The following guide provides requrements and recomended practices
+The following guide provides requirements and recommended practices
 for writing code on the BEURK rootkit.
 
 - [Writing a Function Hook](#writing-a-function-hook)
@@ -26,7 +26,7 @@ is available to ease new hooks development.
 
 ### Prototype in hooks.h
 
-Function hook's prototype must be defined in `/includes/hooks/h`, and
+Function hook's prototype must be defined in `/includes/hooks.h`, and
 flagged with the `_HOOKED` macros in it's end.
 
 > *__NOTE__: The `_HOOKED` macro tells the compiler that the function symbol
@@ -44,10 +44,10 @@ order to generate `REAL_<HOOK_NAME>` macros.
 
 ### Source code file
 
-Each function hook must be written in it's own file, named
+Each function hook must be written in its own file, named
 `/src/hooks/<hook_name>.c`.
 In order to ease development, a `REAL_<HOOK_NAME>()` macro is generated at
-compile time, and can be used to call the equivalent non hooked function.
+compile time, and can be used to call the equivalent non-hooked function.
 
 Keep stealth in mind while writing a hook !
 
@@ -73,12 +73,12 @@ int unlink(const char *pathname) {
 
 Each hook must be tested to ensure that no breakage occurs, and to assess
 stealthyness. Those tests must be placed in the `/tests/core/hooks` directory,
-and will automatically be picked up by our test script.
+and will be automatically picked up by our test script.
 
 * **Steps:**
-  * Read the README file at `./tests/core/hooks/`.
-  * Create a test file named `./tests/core/hooks/<HOOK>.c` with valid checks.
-  * Add tests calls on `./tests/core/hooks/run.py`.
+  * Read the README file at `/tests/core/hooks/`.
+  * Create a test file named `/tests/core/hooks/<HOOK>.c` with valid checks.
+  * Add tests calls on `/tests/core/hooks/run.py`.
 
 
 -------------------------------------------------------------------------------
@@ -131,7 +131,7 @@ int is_attacker(void);
 
 0. **Create a test for the function**
 
-  * Read the README file at `./tests/core/`.
-  * Create a test file named `./tests/core/<function>.c` with valid checks.
-  * Add tests calls on `./tests/core/run.py`.
+  * Read the README file at `/tests/core/`.
+  * Create a test file named `/tests/core/<function>.c` with valid checks.
+  * Add tests calls on `/tests/core/run.py`.
 
