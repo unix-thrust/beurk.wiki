@@ -68,9 +68,9 @@ Serving HTTP on 0.0.0.0 port 3005 ...
 ```
 Usage:
 ```
-beurk@vagrant:~/beurk$ ./utils/client.py
+beurk@client:~/beurk$ ./utils/client.py
 ./utils/client.py <address> <port> <bind_port> [password] [batch_file]
-beurk@vagrant:~/beurk$
+beurk@client:~/beurk$
 ```
 Connection:
 ```
