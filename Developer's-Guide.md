@@ -118,6 +118,7 @@ int is_attacker(void);
   * (create an appropriate .c file, aka `/src/is_attacker.c`):
     ```c
     ﻿int is_attacker(void) {
+        init(); /* must be called at start, as for function hooks */
         DEBUG(D_INFO, "called is_attacker()");
         static int attacker = -1;
 
