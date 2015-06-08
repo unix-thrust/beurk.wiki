@@ -22,7 +22,14 @@ is available to ease new hooks development.
 - A source file named `/src/hooks/<hook_name>.c`
 - A dedicated unit-test in `/tests/core/hooks`
 - Function must start with:
-  `DEBUG(D_INFO, "called <hook_name>(<man_section>) hook")`
+
+  ```c
+  init();
+  DEBUG(D_INFO, "called <hook_name>(<man_section>) hook");
+  ```
+
+> **NOTE:** `init()` must be called explicitly on each internal API function
+> because some systems only call it at library memory load time.
 
 ### Prototype in hooks.h
 
