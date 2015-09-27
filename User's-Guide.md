@@ -57,7 +57,7 @@ beurk@client:~/beurk$
 ```
 
 # python-client
-A client is available on `/utils/client.sh` in order to ease
+A client is available on `/client.sh` in order to ease
 shell connection. 
 
 #### Demonstration:
@@ -68,14 +68,14 @@ Serving HTTP on 0.0.0.0 port 3005 ...
 ```
 Usage:
 ```
-beurk@client:~/beurk$ ./utils/client.py
-./utils/client.py <address> <port> <bind_port> [password] [batch_file]
+beurk@client:~/beurk$ ./client.py
+./client.py <address> <port> <bind_port> [password] [batch_file]
 beurk@client:~/beurk$
 ```
 Connection:
 ```
-beurk@client:~/beurk$ ./utils/client.py 127.0.0.1 3005 64835
-beurk@client:~/beurk$ ./utils/client.py 127.0.0.1 3005 64835
+beurk@client:~/beurk$ ./client.py 127.0.0.1 3005 64835
+beurk@client:~/beurk$ ./client.py 127.0.0.1 3005 64835
 password:
 Welcome to BEURK's hidden shell ...
 beurk@server:/home/vagrant/beurk$ ls
@@ -88,7 +88,7 @@ beurk@client:~/beurk$
 ```
 Connection with the argument password:
 ```
-beurk@client:~/beurk$ ./utils/client.py 127.0.0.1 3005 64835 b3urkR0cks
+beurk@client:~/beurk$ ./client.py 127.0.0.1 3005 64835 b3urkR0cks
 
 Welcome to BEURK's hidden shell ...
 beurk@server:/home/vagrant/beurk$ ls
@@ -105,7 +105,7 @@ beurk@client:~/beurk$ cat batch.txt
 ls
 echo "i am a batch"
 exit
-beurk@client:~/beurk$ ./utils/client.py 127.0.0.1 3005 64835 b3urkR0cks batch.txt
+beurk@client:~/beurk$ ./client.py 127.0.0.1 3005 64835 b3urkR0cks batch.txt
 beurk@vagrant:/home/vagrant/beurk$ ls
 CONTRIBUTING.md  README.md  beurk.conf	   obj		tests
 LICENSE		 TODO.md    includes	   reconfigure	utils
