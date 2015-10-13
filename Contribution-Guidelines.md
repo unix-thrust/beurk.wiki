@@ -15,7 +15,7 @@ it is today. Here are the guidelines we'd like you to follow.
 
 ## <a name="questions"></a> Got a question or a problem?
 
-It you have any questions about BEURK, please direct those to the
+If you have any questions about BEURK, please direct those to the
 project's [Gitter Channel].
 
 ## <a name="issue"></a> Found an Issue?
@@ -28,10 +28,10 @@ Even better, you can submit a Pull Request with a fix.
 
 ## <a name="feature"></a> Want a Feature?
 
-You can request a new feature by submiting an issue to our
+You can request a new feature by submitting an issue to our
 [GitHub Repository].
 
-If you would like to implement a new feature, they can be submited
+If you would like to implement a new feature, they can be submitted
 as a [Pull Request].
 
 > See [Using Pull Requests]
