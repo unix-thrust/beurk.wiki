@@ -14,9 +14,7 @@ This guide aims to provide you with a step by step set of instuctions to use BEU
 su -
 git clone git@github.com:unix-thrust/beurk.git
 cd beurk
-./build beurk.conf
-mv libselinux.so /lib
-echo "/lib/libselinux.so" > /etc/ld.so.preload
+make && make infect
 ```
 Enjoy!!
 
