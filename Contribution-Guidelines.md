@@ -72,7 +72,9 @@ Before you submit your pull request, consider the following guidelines:
   You don't want to duplicate effort.
 
 * Make your changes in a new [Feature Branch]:
-    > git checkout -b my-feature-branch master
+  ```shell
+    git checkout -b my-feature-branch master
+  ```
 
 * Create your patch, **including appropriate test cases**.
 
@@ -84,13 +86,17 @@ Before you submit your pull request, consider the following guidelines:
   **passes our commit presubmit hook**.
   Adherence to our [Commit Conventions] is required because release notes
   are automatically generated from these messages.
-  > git commit -a
+  ```shell
+    git commit -a
+  ```
 
   **Note:** the optional commit `-a` command line option will automatically
   `add` and `rm` edited files.
 
 * Push your branch to GitHub:
-  > git push origin my-feature-branch
+  ```shell
+    git push origin my-feature-branch
+  ```
 
 * In GitHub, send a pull request to `BEURK:master`.
 
