@@ -118,6 +118,7 @@ tool that is updated/added).
 
 - Same rules as the &lt;subject&gt;
 - Includes motivation for the change and contrast with previous behaviour
+- Links to the solved issue using `Fix #X` if need be
 
 Feel free to check this [nice article][commit-article] by [tpope][tpope]
 for more setup suggestions.
